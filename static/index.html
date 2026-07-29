@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CacheGrab</title>
+  <link rel="stylesheet" href="/styles.css?v=1.4">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">Local · Brave / Chrome cache</p>
+        <h1>CacheGrab</h1>
+        <p class="sub">Audio, video, and images from <b>Brave/Chrome disk cache</b>. Auto-scans every 20s while this page is open. Open images in the browser first, then they appear here (newest by cache time).</p>
+      </div>
+      <div class="actions">
+        <label class="hours">
+          Last
+          <select id="hours">
+            <option value="6">6h</option>
+            <option value="24">24h</option>
+            <option value="72" selected>72h</option>
+            <option value="168">7d</option>
+            <option value="0">all</option>
+          </select>
+        </label>
+        <button type="button" id="btn-scan" class="primary">Scan cache</button>
+        <button type="button" id="btn-refresh">Refresh list</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Media type">
+      <button type="button" class="tab on" data-kind="audio" role="tab" aria-selected="true">
+        Audio <span class="tab-count" data-count="audio">0</span>
+      </button>
+      <button type="button" class="tab" data-kind="video" role="tab" aria-selected="false">
+        Video <span class="tab-count" data-count="video">0</span>
+      </button>
+      <button type="button" class="tab" data-kind="image" role="tab" aria-selected="false">
+        Images <span class="tab-count" data-count="image">0</span>
+      </button>
+    </nav>
+
+    <div id="status" class="status" aria-live="polite">Loading…</div>
+
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Filter by title or URL…" autocomplete="off">
+      <span id="count" class="count"></span>
+    </div>
+
+    <div id="list" class="list"></div>
+
+    <footer>
+      <span>Files in <code>CacheGrab/extracted/</code> · localhost only · preview → scan → download</span>
+    </footer>
+  </div>
+  <script src="/app.js?v=1.4"></script>
+</body>
+</html>
